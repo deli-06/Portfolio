@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Personalized Learning Assistant</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; margin: 0; padding: 0; }
+    body { background: #0f172a; color: #f8fafc; padding: 2rem 5%; }
+    .box { max-width: 660px; margin: 0 auto; background: #1e293b; padding: 2rem; border-radius: 12px; border: 1px solid #334155; }
+    h1 { color: #38bdf8; font-size: 1.5rem; margin-bottom: 0.4rem; }
+    p.sub { color: #94a3b8; font-size: 0.9rem; margin-bottom: 1.2rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+    .chip { background: #0f172a; color: #38bdf8; border: 1px solid #334155; padding: 0.4rem 0.8rem; border-radius: 999px; font-size: 0.82rem; cursor: pointer; font-weight: 600; }
+    .chip:hover { background: #38bdf8; color: #0f172a; }
+    .row { display: flex; gap: 0.6rem; margin-bottom: 1.5rem; }
+    input { flex: 1; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-size: 0.95rem; }
+    button.gen { padding: 0.7rem 1.2rem; border: none; border-radius: 8px; background: #38bdf8; color: #0f172a; font-weight: 700; cursor: pointer; }
+    .output { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 1.25rem; }
+    .output h2 { font-size: 1.15rem; color: #38bdf8; margin-bottom: 0.7rem; }
+    .output ul { padding-left: 1.2rem; margin-bottom: 1rem; color: #e2e8f0; }
+    .output li { margin-bottom: 0.45rem; font-size: 0.92rem; }
+    .quiz { background: rgba(56, 189, 248, 0.12); border-left: 3px solid #38bdf8; padding: 0.8rem 1rem; border-radius: 6px; font-size: 0.9rem; }
+    a.back { display: inline-block; margin-top: 1.2rem; color: #38bdf8; text-decoration: none; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>AI Personalized Learning Assistant</h1>
+    <p class="sub">Pick a topic or type any subject concept to generate quick revision notes and a self-check question.</p>
+
+    <div class="chips">
+      <button class="chip" onclick="setTopic('Pointers in C')">Pointers in C</button>
+      <button class="chip" onclick="setTopic('HTML & CSS Flexbox')">HTML & CSS Flexbox</button>
+      <button class="chip" onclick="setTopic('Ohm\'s Law & Circuits')">Ohm's Law & Circuits</button>
+    </div>
+
+    <div class="row">
+      <input type="text" id="topicInput" placeholder="Type a topic (e.g., Arrays, Loops, Git)..." />
+      <button class="gen" onclick="generateNotes()">Generate</button>
+    </div>
+
+    <div class="output" id="outputBox">
+      <h2 id="outTitle">Pointers in C — Quick Revision</h2>
+      <ul id="outPoints">
+        <li><strong>Core Idea:</strong> A pointer stores the memory address of another variable instead of a direct value.</li>
+        <li><strong>Key Operators:</strong> Use <code>&amp;</code> to get an address and <code>*</code> (dereference) to read or update the stored value.</li>
+        <li><strong>Why It Matters:</strong> Enables dynamic memory allocation, array traversal, and passing values by reference to functions.</li>
+      </ul>
+      <div class="quiz" id="outQuiz">
+        <strong>Quick Check:</strong> If <code>int x = 10; int *p = &amp;x;</code>, what does <code>*p</code> evaluate to? (Answer: <code>10</code>)
+      </div>
+    </div>
+
+    <a href="index.html" class="back">← Back to Portfolio</a>
+  </div>
+
+  <script>
+    const bank = {
+      "pointers in c": {
+        title: "Pointers in C — Quick Revision",
+        points: [
+          "<strong>Core Idea:</strong> A pointer stores the memory address of another variable instead of a direct value.",
+          "<strong>Key Operators:</strong> Use <code>&amp;</code> to get an address and <code>*</code> (dereference) to read or update the stored value.",
+          "<strong>Why It Matters:</strong> Enables dynamic memory allocation, array traversal, and passing values by reference to functions."
+        ],
+        quiz: "<strong>Quick Check:</strong> If <code>int x = 10; int *p = &amp;x;</code>, what does <code>*p</code> evaluate to? (Answer: <code>10</code>)"
+      },
+      "html & css flexbox": {
+        title: "HTML & CSS Flexbox — Quick Revision",
+        points: [
+          "<strong>Core Idea:</strong> Flexbox aligns and distributes space among items in a container along a single row or column.",
+          "<strong>Main Axis vs Cross Axis:</strong> <code>justify-content</code> controls alignment along the main axis; <code>align-items</code> controls the cross axis.",
+          "<strong>Responsive Tip:</strong> Add <code>flex-wrap: wrap;</code> so cards move neatly onto the next line on smaller screens."
+        ],
+        quiz: "<strong>Quick Check:</strong> Which property centers items horizontally in a default row flex container? (Answer: <code>justify-content: center;</code>)"
+      },
+      "ohm's law & circuits": {
+        title: "Ohm's Law & Circuits — Quick Revision",
+        points: [
+          "<strong>Core Formula:</strong> Voltage equals current times resistance (<code>V = I × R</code>) for ohmic conductors at constant temperature.",
+          "<strong>Series vs Parallel:</strong> Series adds resistances (<code>R_total = R1 + R2</code>); parallel lowers total resistance.",
+          "<strong>Practical Use:</strong> Helps pick safe current-limiting resistors for LEDs and sensor circuits."
+        ],
+        quiz: "<strong>Quick Check:</strong> If a 12 V supply drives 2 A through a resistor, what is the resistance? (Answer: <code>6 Ω</code>)"
+      }
+    };
+
+    function setTopic(name) {
+      document.getElementById("topicInput").value = name;
+      generateNotes();
+    }
+
+    function generateNotes() {
+      const raw = document.getElementById("topicInput").value.trim();
+      const key = raw.toLowerCase();
+      const data = bank[key] || {
+        title: `${raw || "Study Topic"} — Structured Breakdown`,
+        points: [
+          `<strong>Definition:</strong> Break <strong>${raw || "this topic"}</strong> into its basic building blocks and real-world purpose.`,
+          `<strong>Step-by-Step Rule:</strong> Practice one small example first before moving to edge cases or exam problems.`,
+          `<strong>Revision Tip:</strong> Summarize <strong>${raw || "this concept"}</strong> in 3 bullet points without looking at your notes.`
+        ],
+        quiz: `<strong>Quick Check:</strong> Explain <strong>${raw || "this topic"}</strong> in one sentence as if teaching a classmate.`
+      };
+
+      document.getElementById("outTitle").textContent = data.title;
+      document.getElementById("outPoints").innerHTML = data.points.map(p => `<li>${p}</li>`).join("");
+      document.getElementById("outQuiz").innerHTML = data.quiz;
+    }
+  </script>
+</body>
+</html>

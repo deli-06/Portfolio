@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hostel Mess Meal RSVP & Wastage Tracker</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; margin: 0; padding: 0; }
+    body { background: #0f172a; color: #f8fafc; padding: 2rem 5%; }
+    .box { max-width: 600px; margin: 0 auto; background: #1e293b; padding: 2rem; border-radius: 12px; border: 1px solid #334155; }
+    h1 { color: #38bdf8; font-size: 1.5rem; margin-bottom: 0.4rem; }
+    p.sub { color: #94a3b8; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .stats { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+    .stat-card { flex: 1; background: #0f172a; padding: 1rem; border-radius: 8px; text-align: center; border: 1px solid #334155; }
+    .stat-card h2 { color: #38bdf8; font-size: 1.6rem; }
+    .stat-card span { font-size: 0.8rem; color: #94a3b8; }
+    .meal { display: flex; justify-content: space-between; align-items: center; background: #0f172a; padding: 1rem; border-radius: 8px; margin-bottom: 0.8rem; border: 1px solid #334155; }
+    .meal strong { display: block; font-size: 1.05rem; }
+    .meal small { color: #94a3b8; }
+    button { padding: 0.55rem 1.1rem; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    .eating { background: #22c55e; color: #052e16; }
+    .skipping { background: #ef4444; color: #fff; }
+    .pass { margin-top: 1.5rem; padding: 1rem; background: rgba(56, 189, 248, 0.12); border: 1px dashed #38bdf8; border-radius: 8px; text-align: center; font-size: 0.9rem; }
+    a.back { display: inline-block; margin-top: 1.2rem; color: #38bdf8; text-decoration: none; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Hostel Mess Meal RSVP Tracker</h1>
+    <p class="sub">Toggle your meals before cut-off time so the mess kitchen cooks exact quantities.</p>
+
+    <div class="stats">
+      <div class="stat-card">
+        <h2 id="eatingCount">3</h2>
+        <span>Meals Confirmed Today</span>
+      </div>
+      <div class="stat-card">
+        <h2 id="savedCount">0</h2>
+        <span>Meals Saved From Waste</span>
+      </div>
+    </div>
+
+    <div class="meal">
+      <div><strong>Breakfast (7:30 AM – 9:00 AM)</strong><small>Idli, Sambar, Chutney & Tea</small></div>
+      <button class="eating" onclick="toggleMeal(this)">Eating</button>
+    </div>
+
+    <div class="meal">
+      <div><strong>Lunch (12:30 PM – 2:00 PM)</strong><small>Rice, Dal, Chapati, Poriyal & Curd</small></div>
+      <button class="eating" onclick="toggleMeal(this)">Eating</button>
+    </div>
+
+    <div class="meal">
+      <div><strong>Dinner (7:30 PM – 9:00 PM)</strong><small>Chapati, Paneer Masala & Variety Rice</small></div>
+      <button class="eating" onclick="toggleMeal(this)">Eating</button>
+    </div>
+
+    <div class="pass" id="mealPass">
+      Digital Mess Pass Active: <strong>3/3 Meals Booked</strong> (Show at Mess Counter)
+    </div>
+
+    <a href="index.html" class="back">← Back to Portfolio</a>
+  </div>
+
+  <script>
+    function toggleMeal(btn) {
+      if (btn.classList.contains("eating")) {
+        btn.classList.remove("eating");
+        btn.classList.add("skipping");
+        btn.textContent = "Skipping";
+      } else {
+        btn.classList.remove("skipping");
+        btn.classList.add("eating");
+        btn.textContent = "Eating";
+      }
+      updateCounts();
+    }
+
+    function updateCounts() {
+      const eating = document.querySelectorAll(".eating").length;
+      const skipped = 3 - eating;
+      document.getElementById("eatingCount").textContent = eating;
+      document.getElementById("savedCount").textContent = skipped;
+      document.getElementById("mealPass").innerHTML =
+        `Digital Mess Pass Active: <strong>${eating}/3 Meals Booked</strong> (Kitchen Headcount Updated)`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waste to Wealth Campus Expo Prototype</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; margin: 0; padding: 0; }
+    body { background: #0f172a; color: #f8fafc; padding: 2rem 5%; }
+    .box { max-width: 660px; margin: 0 auto; background: #1e293b; padding: 2rem; border-radius: 12px; border: 1px solid #334155; }
+    h1 { color: #38bdf8; font-size: 1.5rem; margin-bottom: 0.4rem; }
+    p.sub { color: #94a3b8; font-size: 0.9rem; margin-bottom: 1.2rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .chip { background: #0f172a; color: #38bdf8; border: 1px solid #334155; padding: 0.45rem 0.85rem; border-radius: 999px; font-size: 0.85rem; cursor: pointer; font-weight: 600; }
+    .chip.active, .chip:hover { background: #38bdf8; color: #0f172a; }
+    .panel { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 1.25rem; }
+    .panel h2 { font-size: 1.15rem; color: #22c55e; margin-bottom: 0.6rem; }
+    .panel p { color: #e2e8f0; font-size: 0.94rem; margin-bottom: 0.9rem; }
+    .panel ul { padding-left: 1.2rem; color: #cbd5e1; font-size: 0.9rem; }
+    .panel li { margin-bottom: 0.4rem; }
+    a.back { display: inline-block; margin-top: 1.2rem; color: #38bdf8; text-decoration: none; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Waste to Wealth Campus Expo Prototype</h1>
+    <p class="sub">Explore how everyday campus and hostel waste streams can be converted into practical, reusable value.</p>
+
+    <div class="chips">
+      <button class="chip active" onclick="showWaste('food', this)">Mess Food & Peels</button>
+      <button class="chip" onclick="showWaste('paper', this)">Scrap Paper & Sheets</button>
+      <button class="chip" onclick="showWaste('plastic', this)">PET Bottles & Wrappers</button>
+    </div>
+
+    <div class="panel" id="wastePanel">
+      <h2 id="wTitle">Mess Food & Vegetable Peels → Compost & Bio-Enzymes</h2>
+      <p id="wDesc">Segregating wet kitchen scraps at the hostel mess prevents landfill methane and produces nutrient-rich compost for campus gardening.</p>
+      <ul id="wPoints">
+        <li><strong>Source:</strong> Hostel dining hall vegetable trimmings, tea leaves, and fruit peels.</li>
+        <li><strong>Conversion Method:</strong> Aerobic composting bins and fermented citrus/peel cleaning solutions.</li>
+        <li><strong>Campus Value:</strong> Fertilizes hostel lawns and reduces chemical cleaner expenses.</li>
+      </ul>
+    </div>
+
+    <a href="index.html" class="back">← Back to Portfolio</a>
+  </div>
+
+  <script>
+    const wasteData = {
+      food: {
+        title: "Mess Food & Vegetable Peels → Compost & Bio-Enzymes",
+        desc: "Segregating wet kitchen scraps at the hostel mess prevents landfill methane and produces nutrient-rich compost for campus gardening.",
+        points: [
+          "<strong>Source:</strong> Hostel dining hall vegetable trimmings, tea leaves, and fruit peels.",
+          "<strong>Conversion Method:</strong> Aerobic composting bins and fermented citrus/peel cleaning solutions.",
+          "<strong>Campus Value:</strong> Fertilizes hostel lawns and reduces chemical cleaner expenses."
+        ]
+      },
+      paper: {
+        title: "Scrap Paper & Used Sheets → Seed Notebooks & Packaging",
+        desc: "One-side printed exam/lab sheets and waste paper from departments can be recycled into student notebooks and protective cushioning.",
+        points: [
+          "<strong>Source:</strong> Draft sheets, old notes, and cardboard boxes across blocks.",
+          "<strong>Conversion Method:</strong> Sorting, pulping/shredding, and binding into low-cost scratch pads.",
+          "<strong>Campus Value:</strong> Supplies rough pads for hostel study sessions and lab calculations."
+        ]
+      },
+      plastic: {
+        title: "PET Bottles & Wrappers → Planters & Eco-Bricks",
+        desc: "Clean plastic bottles and non-recyclable wrappers stuffed tightly with dry inert filler can form sturdy modular blocks and planters.",
+        points: [
+          "<strong>Source:</strong> Beverage bottles and snack wrappers collected at designated drop points.",
+          "<strong>Conversion Method:</strong> Cleaning, drying, and compacting into eco-bricks or cut planters.",
+          "<strong>Campus Value:</strong> Supports small garden borders, tool stands, and awareness displays."
+        ]
+      }
+    };
+
+    function showWaste(key, btn) {
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      const item = wasteData[key];
+      document.getElementById("wTitle").textContent = item.title;
+      document.getElementById("wDesc").textContent = item.desc;
+      document.getElementById("wPoints").innerHTML = item.points.map(pt => `<li>${pt}</li>`).join("");
+    }
+  </script>
+</body>
+</html>
